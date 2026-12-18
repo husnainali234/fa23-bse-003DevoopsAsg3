@@ -21,7 +21,7 @@ def is_valid_url(value):
 def validate_submission(data):
     """Return a dict of field -> error message. Empty dict means valid."""
     errors = {}
-    for field in [f for f in REQUIRED_FIELDS if f != "registration_number"]:
+    for field in REQUIRED_FIELDS:
         if not (data.get(field) or "").strip():
             errors[field] = f"{field.replace('_', ' ').title()} is required."
     url = (data.get("submission_url") or "").strip()
