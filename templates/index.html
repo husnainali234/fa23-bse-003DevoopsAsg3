@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Assignment Submission Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: .8rem; font-weight: bold; }
+    input { width: 100%; padding: .5rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: .6rem 1.2rem; }
+    .error { color: #b00020; font-size: .9rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Assignment Submission Portal</h1>
+  <form method="post" action="/submit">
+    <label>Student Name
+      <input name="student_name" value="{{ form.get('student_name', '') }}"></label>
+    {% if errors.student_name %}<div class="error">{{ errors.student_name }}</div>{% endif %}
+    <label>Registration Number
+      <input name="registration_number" value="{{ form.get('registration_number', '') }}"></label>
+    {% if errors.registration_number %}<div class="error">{{ errors.registration_number }}</div>{% endif %}
+    <label>Assignment Title
+      <input name="assignment_title" value="{{ form.get('assignment_title', '') }}"></label>
+    {% if errors.assignment_title %}<div class="error">{{ errors.assignment_title }}</div>{% endif %}
+    <label>Submission URL
+      <input name="submission_url" value="{{ form.get('submission_url', '') }}"></label>
+    {% if errors.submission_url %}<div class="error">{{ errors.submission_url }}</div>{% endif %}
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Saved Submissions</h2>
+  <table>
+    <tr><th>Name</th><th>Reg No</th><th>Assignment</th><th>URL</th></tr>
+    {% for s in submissions %}
+    <tr><td>{{ s.student_name }}</td><td>{{ s.registration_number }}</td>
+        <td>{{ s.assignment_title }}</td><td>{{ s.submission_url }}</td></tr>
+    {% else %}
+    <tr><td colspan="4">No submissions yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

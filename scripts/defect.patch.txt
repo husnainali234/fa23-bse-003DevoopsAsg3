@@ -1,0 +1,10 @@
+DELIBERATE DEFECT (Task 6): in app.py, inside validate_submission(), change
+
+    for field in REQUIRED_FIELDS:
+
+to
+
+    for field in [f for f in REQUIRED_FIELDS if f != "registration_number"]:
+
+Then the test "test_missing_registration_number_is_rejected" fails.
+To fix, revert the line back to: for field in REQUIRED_FIELDS:
